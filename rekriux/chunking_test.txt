@@ -1,0 +1,11 @@
+Alors, vous savez quoi ?! L'IA, c'est le futur. 🚀 Mais attention, ce n'est pas si simple que ça. 🤔
+
+M. Dupont, un chercheur à l'INRIA, disait récemment : « La synthèse vocale, c'est comme la cuisine française : il faut du temps, du goût, et un peu de folie. »
+
+Voici ce qu'il faut comprendre sur les modèles de langage modernes : ils sont entraînés sur des milliards de paramètres ; leur architecture repose sur des transformers ; ils utilisent l'attention multi-têtes ; et, surtout, ils ne comprennent rien du tout. 😂
+
+Les opérateurs mathématiques : +, -, ×, ÷, =, ≠, ≤, ≥, %, ‰, ∞, ∑, √.
+
+Lorsque Mlle Beaumont, directrice de l'Institut de Phonétique de Paris, situé au 14, boul. Saint-Michel, 75006 Paris, présenta ses résultats lors du colloque de Nice, av. Jean-Médecin, elle montra que la durée moyenne d'une phrase française est de 18 mots ; que celle d'une phrase anglaise est de 15 mots ; que le ratio est donc de 1.2 ; et que, si l'on considère les phrases complexes, ce ratio augmente à 1.5, ex. les phrases avec plus de 30 mots, cf. p. 200 de son ouvrage, etc.
+
+Le modèle pocket-tts, développé par Kyutai, utilise un codec audio neural appelé Mimi ; il encode l'audio en latents ; il génère ces latents à partir du texte ; puis il les décode en audio ; et tout cela se fait en streaming, à 12.5 Hz, soit 80 ms par frame, ce qui signifie que pour une phrase de 10 secondes, le modèle doit générer 125 frames, et que chaque frame dépend de toutes les précédentes, d'où l'importance du cache KV, et de l'attention, et du RoPE, et de l'AdaLN, et de tous ces acronymes qui font rêver les ingénieurs et pleurer les étudiants. 🎓

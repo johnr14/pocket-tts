@@ -1,0 +1,131 @@
+Bonjour et bienvenue dans cet épisode où je vous parle de l'intelligence artificielle, de la musique, et de ce qui fait la France, la France… <|pause|>
+
+Alors, vous savez quoi ?! L'IA, c'est le futur. 🚀 Mais attention, ce n'est pas si simple que ça. 🤔
+
+<|pause:100|>M. Dupont, un chercheur à l'INRIA, disait récemment : « La synthèse vocale, c'est comme la cuisine française : il faut du temps, du goût, et un peu de folie. » <|pause:50|>Et il avait raison. 👏
+
+<|pause:500|>Voici ce qu'il faut comprendre sur les modèles de langage modernes : ils sont entraînés sur des milliards de paramètres ; leur architecture repose sur des transformers ; ils utilisent l'attention multi-têtes ; et, surtout, ils ne comprennent rien du tout. 😂
+
+« Mais attendez », vous dites, « ils écrivent du code ! » <|pause:2000|>Oui… mais est-ce qu'ils le comprennent ? Non. 😴
+
+<|pause|>Laissez-moi vous raconter une histoire.
+
+Il était une fois, en l'an 2025, un développeur nommé Luc. 👨🏻‍💻 Luc travaillait chez une startup à Paris, rue de Rivoli, n° 42. 🏠 Un matin, il reçut un email de user@example.com avec le sujet : « URGENT : le modèle de TTS génère du bruit blanc. »
+
+<|pause:500|>Luc ouvrit son terminal. Il tapa `print("hello")`. Rien. Il essaya `x = 42`. Toujours rien. <|pause:100|>Il regarda le fichier /usr/local/bin/script.py. Il vit une fonction `function()` qui appelait `{object}` dans `[array]`. Et là, il comprit. ✌️
+
+<|pause|>Le problème ? Un simple `x = 42` avait été remplacé par `x = 42€`. 💡
+
+<|pause:1000|>Silence.
+
+<|pause|>Revenons à la musique. 🎵
+
+La France, c'est 65 millions d'habitants ; c'est le 1er producteur de vin au monde ; c'est aussi le pays qui a inventé le croissant, le baguette, et le fromage qui pue. 🧀 Et vous savez combien de stations de radio il y a en France ? Plus de 600. 📻
+
+<|pause:2000|>Imaginez ça.
+
+<|pause:50|>Mme Laurent, professeure à la Sorbonne, publia un article fascinant dans la revue Algorithme et Société, vol. 3, p. 42-89, cf. aussi t. 2, al. 156. <|pause:100|>Dans cet article, elle démontrait que l'approx. de 3.14 pour π suffisait dans 99.99% des cas pratiques. <|pause:500|>Elle cita Dr. Martin, de l'Université de Lyon, qui avait calculé que 0.001 était la marge d'erreur acceptable. <|pause|>En d'autres termes : on peut se tromper d'un peu, tant que le résultat global reste cohérent.
+
+<|pause|>Parlons chiffres maintenant. 📊
+
+En 1990-2025, la production de données a explosé. On est passés de 0 à 1 000 000 de téraoctets. <|pause:100|>Et en 2025 ? On dépasse les 2 147 483 647 gigaoctets par jour. 🤯
+
+<|pause:500|>Le 1er janvier 2025, la 2e conférence sur l'IA à Paris accueillit 1234567 participants. <|pause:100|>La 3e édition, prévue en 2026, devrait dépasser ce record. <|pause:1000|>La 100e ? On n'y pense même pas.
+
+<|pause|>Maintenant, voici une formule qui résume tout :
+
+Si f(x) = ∑(n=0→∞) xⁿ/n!, alors √f(1) ≈ 1.648… et ∞ × 0 ≠ 0. <|pause:50|>C'est beau, non ? ⭐
+
+<|pause:500|>Les mathématiques, c'est l'art de dire « je ne sais pas » avec élégance. 🌍
+
+<|pause|>Et maintenant, une phrase vraiment longue, parce que les Français adorent les phrases longues, et je veux bien vous démontrer que le pipeline de TTS peut gérer des constructions syntaxiques d'une complexité remarquable, où chaque clause dépend de la précédente, où chaque proposition subordonnée s'enchaîne avec la suivante, où les points-virgules séparent des idées qui sont liées mais distinctes, où les virgules introduisent des incises qui enrichissent le propos sans le modifier fondamentalement, où les deux-points annoncent une explication qui vient préciser ce qui a été dit juste avant, et où, enfin, le point final arrive après avoir parcouru un territoire linguistique aussi vaste qu'une région française, disons la Nouvelle-Aquitaine, qui compte 16 millions d'habitants et s'étend sur 84 060 km², soit environ 15% du territoire national, et qui, je vous le rappelle, est la plus grande région de France métropolitaine. 🗺️
+
+<|pause:2000|>…
+
+<|pause:50|>Ouf. 😂
+
+<|pause:500|>Une autre longue phrase, pour les routes :
+
+Lorsque Mlle Beaumont, directrice de l'Institut de Phonétique de Paris, situé au 14, boul. Saint-Michel, 75006 Paris, présenta ses résultats lors du colloque de Nice, av. Jean-Médecin, elle montra que la durée moyenne d'une phrase française est de 18 mots ; que celle d'une phrase anglaise est de 15 mots ; que le ratio est donc de 1.2 ; et que, si l'on considère les phrases complexes, ce ratio augmente à 1.5, ex. les phrases avec plus de 30 mots, cf. p. 200 de son ouvrage, etc.
+
+<|pause|>Et une troisième, parce que trois, c'est un nombre magique :
+
+Le modèle pocket-tts, développé par Kyutai, utilise un codec audio neural appelé Mimi ; il encode l'audio en latents ; il génère ces latents à partir du texte ; puis il les décode en audio ; et tout cela se fait en streaming, à 12.5 Hz, soit 80 ms par frame, ce qui signifie que pour une phrase de 10 secondes, le modèle doit générer 125 frames, et que chaque frame dépend de toutes les précédentes, d'où l'importance du cache KV, et de l'attention, et du RoPE, et de l'AdaLN, et de tous ces acronymes qui font rêver les ingénieurs et pleurer les étudiants. 🎓
+
+<|pause:1000|>
+
+<|pause|>Reposons-nous un instant. ☕
+
+<|pause:50|>Non, vraiment. Prenez une pause. <|pause:2000|>
+
+<|pause|>Bon, vous êtes de retour ? 🫡
+
+<|pause:100|>Parfait.
+
+<|pause:500|>Voici quelques symboles qui pourraient poser problème :
+
+Le prix est de 42€, ce qui fait $100 environ, ou £50, ou ¥1000. <|pause:50|>Si vous voulez commander, appelez le 01 23 45 67 89. <|pause:100|>Ou visitez https://www.example.com/path?query=1. <|pause:500|>Et suivez-nous sur #IAfrancaise avec @pockettts_fr. 🇫🇷🇪🇺
+
+<|pause|>Les opérateurs mathématiques : +, -, ×, ÷, =, ≠, ≤, ≥, %, ‰, ∞, ∑, √. <|pause:100|>Les flèches : →, ←, ⇒. <|pause:50|>Les fractions : ½, ¼, ¾. <|pause:500|>Les symboles spéciaux : •, †, ‡, §, ¶, ©, ®, ™.
+
+<|pause|>Et les emojis, parce que la vie est trop courte pour ne pas utiliser d'emojis :
+
+😀 😂 🤔 😢 😡 🥳 😴
+
+<|pause:100|>🚀 💡 🔥 ⚡ 🎵 🎶 📚 🏠 🍕 ☕
+
+<|pause:50|>👍 👎 👏 🤝 ✌️ 🫡
+
+<|pause:100|>🌍 🌊 🌲 🌸 ⭐ 🌙 ☀️
+
+<|pause:50|>👋🏽 🙌🏿 👨🏻‍💻
+
+<|pause:100|>🇫🇷 🇪🇺 🌍
+
+<|pause:500|>Les guillemets français, encore et encore :
+
+« La vie est un mystère qu'il faut vivre, et non un problème à résoudre. » — Gandhi
+
+<|pause:100|>« Et si, au fond, les machines rêvaient d'agneaux électriques ? » 🤔
+
+<|pause:50|>« « Dans la jungle de données, seul le plus adapté survit. » »
+
+<|pause:500|>Et maintenant, un exercice de style : des phrases très courtes.
+
+Stop. <|pause:50|>Attendez. <|pause:50|>Écoutez. <|pause:50|>Entendez-vous ? <|pause:50|>C'est le son. <|pause:50|>Le son de l'IA. <|pause:50|>Qui parle. <|pause:50|>Qui chante. <|pause:50|>Qui murmure.
+
+<|pause:1000|>
+
+<|pause|>Et maintenant, du silence. <|pause:2000|>
+
+<|pause|>Revenons.
+
+<|pause:50|>Le texte que vous écoutez en ce moment est un test. Un test de stress. Un test de résistance. Un test de robustesse. 🧪
+
+<|pause:100|>Ce texte contient des pauses. Des pauses de différentes durées. Des pauses courtes. Des pauses longues. Des pauses très longues. <|pause:2000|>
+
+<|pause|>Ce texte contient des chiffres. 42. 0. 1234567. 3.14. 0.001. 99.99. 1990-2025. 10-20. 1 000 000. 2 147 483 647.
+
+<|pause:100|>Ce texte contient des symboles. + - × ÷ = ≠ ≤ ≥ % ‰ ∞ ∑ √ → ← ⇒ • † ‡ § ¶ © ® ™ ½ ¼ ¾
+
+<|pause:50|>Ce texte contient des emojis. 😀 🚀 👍 🌍 🇫🇷
+
+<|pause:500|>Ce texte contient du code. `print("hello")`. `x = 42`. `function()`. user@example.com. https://www.example.com/path?query=1. /usr/local/bin/script.py. [array]. {object}. (parentheses).
+
+<|pause|>Ce texte contient des guillemets. « Comme ça. » « Et comme ça. »
+
+<|pause:100|>Ce texte contient des abréviations. M. Mme Mlle Dr av. boul. n° p. t. vol. al. ex. cf. etc. approx.
+
+<|pause:500|>Ce texte contient des ordinaux. 1er. 2e. 3e. 100e.
+
+<|pause|>Et ce texte contient des phrases qui sont… très… longues. <|pause:50|>Vraiment très longues. <|pause:50|>Incroyablement très très très longues.
+
+<|pause:1000|>
+
+<|pause|>En conclusion : pocket-tts est incroyable. 🎉
+
+<|pause:500|>Merci d'avoir écouté. 🤝
+
+<|pause:100|>Au revoir. 👋🏽
+
+<|pause:2000|>
