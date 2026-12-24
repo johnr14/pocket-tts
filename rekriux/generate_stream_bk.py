@@ -102,14 +102,10 @@ def generate_stream(
             chunk_idx += 1
 
             if reset_every and chunk_idx > 1 and (chunk_idx - 1) % reset_every == 0:
-                logger.info(
-                    "Chunk %d: resetting model state (re-encoding voice)", chunk_idx
-                )
+                logger.info("Chunk %d: resetting model state (re-encoding voice)", chunk_idx)
                 model_state = voice_state
 
-            logger.info(
-                "Chunk %d/%d (%d chars) ...", chunk_idx, len(chunks), len(chunk)
-            )
+            logger.info("Chunk %d/%d (%d chars) ...", chunk_idx, len(chunks), len(chunk))
             t0 = time.monotonic()
 
             for audio_chunk in model.generate_audio_stream(
@@ -122,9 +118,7 @@ def generate_stream(
                 writer.write_pcm_data(audio_chunk)
 
             elapsed = time.monotonic() - t0
-            logger.info(
-                "  done in %.1fs", elapsed
-            )
+            logger.info("  done in %.1fs", elapsed)
 
     finally:
         writer.finalize()
@@ -137,9 +131,7 @@ def generate_stream(
 
 
 def main():
-    p = argparse.ArgumentParser(
-        description="Stream long text through pocket-tts to a .wav file."
-    )
+    p = argparse.ArgumentParser(description="Stream long text through pocket-tts to a .wav file.")
     p.add_argument(
         "text",
         nargs="?",
@@ -149,9 +141,12 @@ def main():
             "When omitted, reads from stdin pipe."
         ),
     )
-    p.add_argument("-o", "--output", default="output.wav", help="Output WAV path (default: output.wav)")
     p.add_argument(
-        "-v", "--voice",
+        "-o", "--output", default="output.wav", help="Output WAV path (default: output.wav)"
+    )
+    p.add_argument(
+        "-v",
+        "--voice",
         default=None,
         help=(
             "Voice source: predefined name ('alba', 'estelle', …), "
@@ -160,7 +155,8 @@ def main():
         ),
     )
     p.add_argument(
-        "-l", "--language",
+        "-l",
+        "--language",
         default="french_24l",
         help=(
             "Language model: english, english_2026-04, english_2026-01, "
@@ -168,7 +164,8 @@ def main():
         ),
     )
     p.add_argument(
-        "-c", "--chunk-size",
+        "-c",
+        "--chunk-size",
         type=int,
         default=5,
         help="Paragraphs per TTS chunk (default: 5). Larger = fewer resets, more memory.",
@@ -230,11 +227,7 @@ def main():
         action="store_true",
         help="Apply int8 quantization (~48%% less memory, ~27%% faster on x86)",
     )
-    p.add_argument(
-        "-q", "--quiet",
-        action="store_true",
-        help="Suppress INFO logging",
-    )
+    p.add_argument("-q", "--quiet", action="store_true", help="Suppress INFO logging")
 
     args = p.parse_args()
 

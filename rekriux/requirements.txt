@@ -1,0 +1,12 @@
+# Runtime dependencies for pocket-tts-stream.
+#
+# This file mirrors pyproject.toml's [project] dependencies. The canonical
+# installer is `uv sync` (this repo is a uv project), which additionally pins
+# `torch` to the CPU wheel index ([tool.uv.sources] -> "pytorch-cpu"). A plain
+# `pip install -r requirements.txt` installs the same four packages but pulls
+# `torch` from PyPI's default index (a GPU/ROCm wheel) instead of the CPU
+# index, so prefer `uv sync` for a faithful environment.
+pocket-tts
+emoji
+pipecat-ai
+torch

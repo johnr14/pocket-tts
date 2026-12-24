@@ -11,19 +11,18 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import List, Tuple, Union
 
 import torch
 from pocket_tts import TTSModel
 from pocket_tts.data.audio import StreamingWAVWriter
-from pocket_tts.models.tts_model import export_model_state
 from pocket_tts.default_parameters import (
     DEFAULT_EOS_THRESHOLD,
     DEFAULT_FRAMES_AFTER_EOS,
-    DEFAULT_LSD_DECODE_STEPS,
     DEFAULT_NOISE_CLAMP,
+    DEFAULT_SAMPLER_DECODE_STEPS,
     MAX_TOKEN_PER_CHUNK,
 )
+from pocket_tts.models.tts_model import export_model_state
 
 logger = logging.getLogger(__name__)
 
@@ -171,13 +170,13 @@ def _make_silence(sample_rate: int, milliseconds: int):
     return torch.zeros(n, dtype=torch.float32)
 
 
-def parse_text_with_pauses(text: str) -> List[Tuple[str, Union[str, int]]]:
+def parse_text_with_pauses(text: str) -> list[tuple[str, str | int]]:
     """Parse pause tokens from *text* and return an event list.
 
     Trailing punctuation after <|pause|> is moved before the pause
     so the output reads ", <|pause|>" instead of "<|pause|>,".
     """
-    events: List[Tuple[str, Union[str, int]]] = []
+    events: list[tuple[str, str | int]] = []
     cursor = 0
 
     for m in _PAUSE_RE.finditer(text):
@@ -215,7 +214,7 @@ def generate_stream(
     chunk_size: int,
     reset_every: int | None,
     copy_state: bool,
-    lsd_decode_steps: int,
+    sampler_decode_steps: int,
     temperature: float | None,
     noise_clamp: float | None,
     eos_threshold: float,
@@ -254,7 +253,7 @@ def generate_stream(
     model = TTSModel.load_model(
         language=language,
         temp=temperature,
-        lsd_decode_steps=lsd_decode_steps,
+        sampler_decode_steps=sampler_decode_steps,
         noise_clamp=noise_clamp,
         eos_threshold=eos_threshold,
         quantize=quantize,
@@ -309,9 +308,7 @@ def generate_stream(
                     if kind == "text":
                         seg = str(value).strip().rstrip(",;:").strip()
                         if seg:
-                            logger.info(
-                                "  segment[%d]: %s", seg_idx, repr("  " + seg + "  ")
-                            )
+                            logger.info("  segment[%d]: %s", seg_idx, repr("  " + seg + "  "))
                             seg_idx += 1
                     else:
                         logger.info("  segment[%d]: [pause %dms]", seg_idx, int(value))
@@ -408,10 +405,15 @@ def main():
         ),
     )
     p.add_argument(
-        "--lsd-decode-steps",
+        "--sampler-decode-steps",
+        "--lsd-decode-steps",  # deprecated alias for backward compatibility
         type=int,
-        default=DEFAULT_LSD_DECODE_STEPS,
-        help=f"LSD decode steps (default: {DEFAULT_LSD_DECODE_STEPS}). More = higher quality, slower.",
+        default=DEFAULT_SAMPLER_DECODE_STEPS,
+        help=(
+            f"Sampler decode steps (default: {DEFAULT_SAMPLER_DECODE_STEPS}). "
+            "More steps = higher quality but slower. "
+            "(--lsd-decode-steps is a deprecated alias for this flag.)"
+        ),
     )
     p.add_argument(
         "--temperature",
@@ -491,7 +493,7 @@ def main():
         chunk_size=args.chunk_size,
         reset_every=args.reset_every,
         copy_state=not args.no_copy_state,
-        lsd_decode_steps=args.lsd_decode_steps,
+        sampler_decode_steps=args.sampler_decode_steps,
         temperature=args.temperature,
         noise_clamp=noise_clamp,
         eos_threshold=args.eos_threshold,

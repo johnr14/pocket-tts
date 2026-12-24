@@ -9,7 +9,7 @@ Deliverables: `pocket_tts_stream/server.py`, `examples/pipecat_pipeline.py`, `vo
 
 ### Wave 3 — server (deps T1–T10, parallel with CLI)
 
-### [ ] T14 — `pocket_tts_stream/server.py` (pipecat `TTSService`) [REQ:R10,R17,R19] [GUARD:G7]
+### [x] T14 — `pocket_tts_stream/server.py` (pipecat `TTSService`) [REQ:R10,R17,R19] [GUARD:G7]
 **Requirement (THE pipecat service SHALL):** subclass `TTSService`; `run_tts(text, context_id)` calls
 `build_runs(...)` and, per run, `model = self._model_cache.get(run.language)` (serialized by a per-model
 `asyncio.Lock` — G7) and streams `generate_audio_stream(run.state, "  " + run.text + "  ", copy_state=True)`
@@ -31,7 +31,7 @@ switch per run via `ModelCache`; `voice` runtime-updatable.
 - MUST NOT spawn a background thread (G7)
 - MUST NOT implement emotion analysis, GUI, m4b, or ASR (R15)
 
-### [ ] T15 — `examples/pipecat_pipeline.py` [REQ:R10]
+### [x] T15 — `examples/pipecat_pipeline.py` [REQ:R10]
 **Requirement:** a minimal runnable pipecat pipeline wiring the service to a text source and an audio output;
 documented in the file header.
 
@@ -43,7 +43,7 @@ documented in the file header.
 **Must-NOT-Have:**
 - MUST NOT require network/HF at import time.
 
-### [ ] T16 — `voices/` skeleton [REQ:R19]
+### [x] T16 — `voices/` skeleton [REQ:R19]
 **Requirement:** create `voices/` with `README.md` documenting `VOICES_ROOT/<voice_id>/speaker_<LANG>.wav` +
 `<style>_<LANG>.wav` layout and the `.safetensors` sidecar convention.
 

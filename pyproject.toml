@@ -36,6 +36,7 @@ dev = [
     "mkdocs-autolinks-plugin>=0.7.1",
     "mkdocs-material>=9.7.1",
     "mkdocstrings-python>=2.0.1",
+    "pocket-tts",
     "pytest>=9.0.2",
     "pytest-xdist>=3.8.0",
     "soundfile",
@@ -46,11 +47,17 @@ dev = [
 torch = [
     { index = "pytorch-cpu" },
 ]
+pocket-tts = { workspace = true }
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+[tool.uv.workspace]
+members = [
+    ".",
+]
 
 [tool.ruff]
 line-length = 100

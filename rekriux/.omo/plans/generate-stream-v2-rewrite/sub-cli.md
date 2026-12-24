@@ -9,7 +9,7 @@ Deliverables: `pocket_tts_stream/tts_run.py`, `pocket_tts_stream/cli.py`, `gener
 
 ### Wave 3 — CLI (deps T1–T10, parallel with server)
 
-### [ ] T11 — `pocket_tts_stream/tts_run.py` (per-run runner) [REQ:R9,R14] [GUARD:G9,G10]
+### [x] T11 — `pocket_tts_stream/tts_run.py` (per-run runner) [REQ:R9,R14] [GUARD:G9,G10]
 **Requirement (WHEN executing runs, THE SYSTEM SHALL):** consume the ordered `list[Run]` from `build_runs` (T10),
 where each run already carries its resolved `state`/`language`/`voice_id`/`style`; tts_run does NOT re-resolve
 voice/style/lang and does NOT export sidecars — that is markers.py (T7), the single source of truth (H3/T25). Per
@@ -32,7 +32,7 @@ No seeding here — the CLI seeds exactly once (T12). Sink finalization lives in
 - MUST NOT export `.safetensors` sidecars (T7 owns sidecar — R8)
 - MUST NOT seed the RNG per-run (CLI seeds once — T12)
 
-### [ ] T12 — `pocket_tts_stream/cli.py` (Typer app) [REQ:R9,R12,R13,R16,R20,R21,R22] [GUARD:G6,G8,G11]
+### [x] T12 — `pocket_tts_stream/cli.py` (Typer app) [REQ:R9,R12,R13,R16,R20,R21,R22] [GUARD:G6,G8,G11]
 **Requirement (WHEN the CLI runs, THE SYSTEM SHALL):** keep legacy flags `-v/--voice -l/--language --lsd-decode-steps --temperature
 --noise-clamp --eos-threshold --frames-after-eos --max-tokens --quantize --seed --quiet --print-chunks --dry`;
 ADD `--style` (default style, resets on `\n`), `--text-file PATH` (read text from file; positional `text` or `-`
@@ -64,7 +64,7 @@ never leaves a truncated header (G11).
 - MUST NOT treat empty input as an exception (silence or clear error — R14)
 - MUST NOT implement emotion analysis, GUI, m4b conversion, or ASR (R15)
 
-### [ ] T13 — PCM sink polish [REQ:R9] [GUARD:G11]
+### [x] T13 — PCM sink polish [REQ:R9] [GUARD:G11]
 **Requirement (WHEN writing PCM, THE SYSTEM SHALL):** write 1-D int16 PCM (channels=1, 24000 Hz) to stdout for
 live consumption; buffer stdout for streaming (no partial-frame flushes); catch `BrokenPipeError` on stdout
 (consumer closed early) → exit cleanly, never a raw traceback (G11); document piping to pipecat/device.

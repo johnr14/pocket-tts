@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pocket-tts-stream"
+version = "0.1.0"
+description = "Standalone multilingual TTS streaming toolkit on kyutai pocket-tts"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "pocket-tts",
+    "emoji",
+    "pipecat-ai",
+    "torch",
+]
+
+[project.scripts]
+pocket-tts-stream = "pocket_tts_stream.cli:app"
+pocket-tts-eval = "pocket_tts_stream.eval_cli:app"
+
+[project.optional-dependencies]
+postproc = [
+    "pyloudnorm>=0.2.0",
+    # deepfilternet declares torchaudio nowhere but df.io imports it at
+    # module level — without it `import df` fails. Declared here so the
+    # [tool.uv.sources] CPU-index pin applies (a PyPI-default torchaudio
+    # wheel is a CUDA build whose native extension fails against +cpu
+    # torch).
+    "torchaudio",
+    "deepfilternet",
+]
+eval = [
+    "jiwer>=4,<5",
+    # Unversioned floor per the postproc convention (faster-whisper tracks
+    # ctranslate2 releases; no CPU-index pin needed — it does not use torch).
+    "faster-whisper",
+    # Unversioned floor per the postproc convention (stable PyPI package).
+    "pyyaml",
+    # Unversioned floor per the postproc convention (progress bar only; a
+    # missing tqdm falls back to plain stderr liveness lines, never a skip).
+    "tqdm",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio",
+    "pytest-xdist",
+    "ruff",
+]
+
+[tool.uv]
+# deepfilternet 0.5.6 (the latest PyPI release, Aug 2023 era) hard-pins
+# numpy>=1.22,<2.0, but the base project requires numpy>=2 (pocket-tts) and
+# the Rust libdf wheel imports and runs fine under numpy 2.x (probe-verified);
+# the pin is stale metadata defeated here. If a numpy-2-compatible
+# deepfilternet release lands, drop this override.
+override-dependencies = ["numpy>=2,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pocket_tts_stream", "preprocessing"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+# PyPI's default torchaudio wheel is a CUDA build whose native extension
+# fails against the +cpu torch (missing libcudart.so.13); it must come from
+# the same CPU index.
+torchaudio = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+line-ending = "lf"
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false

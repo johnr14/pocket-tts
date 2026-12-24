@@ -1,0 +1,21 @@
+*.wav
+*.pcm
+venv/
+eval_out/
+.venv/
+venv
+.venv
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.safetensors
+# small synthetic test fixtures (tests/fixtures/voice_clip) are tracked:
+!tests/fixtures/voice_clip/*.wav
+output.*
+eval_out/
+.omo/
+.pytest_cache/
+.ruff_cache/

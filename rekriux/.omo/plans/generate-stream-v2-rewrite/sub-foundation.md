@@ -11,7 +11,7 @@ Deliverables: `pyproject.toml`, `.gitignore`, `pocket_tts_stream/paths.py`,
 
 ### Wave 1 — foundation (independent)
 
-### [ ] T1 — `rekriux/` git init + `pyproject.toml` + `.gitignore` [REQ:R12]
+### [x] T1 — `rekriux/` git init + `pyproject.toml` + `.gitignore` [REQ:R12]
 **Requirement (WHEN creating the repo, THE SYSTEM SHALL):** a standalone git repo at `rekriux/` with a
 `.gitignore` excluding venv, `__pycache__`, `*.wav`, `*.safetensors`, `output.*`, and `.omo/`; `pyproject.toml`
 with project name `pocket-tts-stream`, deps `pocket-tts>=2.1.0`, `emoji`, `pipecat-ai`, `torch`, plus a
@@ -29,7 +29,7 @@ with project name `pocket-tts-stream`, deps `pocket-tts>=2.1.0`, `emoji`, `pipec
 - MUST NOT track `*.wav`/`*.safetensors` artifacts or `.omo/` in git.
 - MUST NOT name the package `pocket_tts` (collides with the upstream dependency).
 
-### [ ] T2 — `pocket_tts_stream/paths.py` [REQ:R12]
+### [x] T2 — `pocket_tts_stream/paths.py` [REQ:R12]
 **Requirement:** expose `VOICES_ROOT` (env `POCKET_TTS_VOICES_DIR`, default `./voices`), `MODELS_DIR`
 (default `./models`), and `DEFAULT_SINK_RATE = 24000`.
 
@@ -42,7 +42,7 @@ with project name `pocket-tts-stream`, deps `pocket-tts>=2.1.0`, `emoji`, `pipec
 **Must-NOT-Have:**
 - MUST NOT read any other environment variables (no `POCKET_TTS_MODELS_DIR` — cut, A7).
 
-### [ ] T3 — `pocket_tts_stream/model_cache.py` [REQ:R17] [GUARD:G7]
+### [x] T3 — `pocket_tts_stream/model_cache.py` [REQ:R17] [GUARD:G7]
 **Requirement (WHEN text contains `<|lang:CODE|>`, THE SYSTEM SHALL):** select the pocket-tts model for that
 language via a short-code→full map aligned with pipecat's `LANGUAGE_MAP` — `en→english`, `fr→french_24l`,
 `de→german_24l`, `es→spanish_24l`, `it→italian`, `pt→portuguese`; full model names pass through. Models held in
@@ -76,7 +76,7 @@ raw traceback (`ValueError` = `language="french"` at `tts_model.py:298`; `NotImp
 - MUST NOT spawn a background eviction thread (G7).
 - MUST NOT load a model from one language for another (R18).
 
-### [ ] T4 — `pocket_tts_stream/state.py` [REQ:R19] [GUARD:G2]
+### [x] T4 — `pocket_tts_stream/state.py` [REQ:R19] [GUARD:G2]
 **Requirement (WHEN the program starts, THE SYSTEM SHALL):** maintain a `VoicePackIndex(root)` that `scan()`s
 `VOICES_ROOT` and, per `voice_id`, indexes `speaker_<LANG>.wav(.safetensors)` (default) and
 `{style}_{LANG}.wav(.safetensors)` for every discovered language; `get(vid, lang, style=None)` → path or None;

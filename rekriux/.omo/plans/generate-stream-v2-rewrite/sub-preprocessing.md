@@ -11,7 +11,7 @@ Deliverables: `preprocessing/__init__.py`, `_types.py`, `normalizer.py`, `segmen
 
 ### Wave 2 — preprocessing (deps foundation T1–T4; task order T5→T9 then T10; runtime pipeline is marker-aware per G12: markers→(normalize→emoji→expand per text segment)→pause→chunk)
 
-### [ ] T5 — `preprocessing/normalizer.py` [REQ:R1,R21] [GUARD:G3]
+### [x] T5 — `preprocessing/normalizer.py` [REQ:R1,R21] [GUARD:G3]
 **Requirement (WHEN preprocessing input text, THE SYSTEM SHALL):** (a) `unicodedata.normalize("NFC", text)`;
 (b) `html.unescape(text)`; (c) strip invisible control chars (U+0000–U+0008, U+000B, U+000C, U+000E–U+001F),
 soft hyphen U+00AD, zero-width U+200B/U+200C (U+200D/ZWJ PRESERVED for emoji sequences), BOM U+FEFF,
@@ -37,7 +37,7 @@ Diacritics PRESERVED (never ASCII-folded). Applied PER TEXT-SEGMENT after marker
 - MUST NOT strip U+200D (ZWJ) — G3
 - MUST NOT remap math symbols (× stays ×)
 
-### [ ] T6 — `preprocessing/emoji.py` [REQ:R20] [GUARD:G3]
+### [x] T6 — `preprocessing/emoji.py` [REQ:R20] [GUARD:G3]
 **Requirement (WHEN processing emoji, THE SYSTEM SHALL):** apply the mode (strip/describe/keep) to the TEXT of
 audio runs ONLY (never inside `<|...|>` marker payloads); `strip` removes emoji; `describe` replaces each with a
 spoken name via the `emoji` package (graceful no-op + WARN once if absent, G13); `keep` leaves them. Mode is STATEFUL
@@ -55,7 +55,7 @@ spoken name via the `emoji` package (graceful no-op + WARN once if absent, G13);
 - MUST NOT strip emoji inside `<|...|>` payloads (G3)
 - MUST NOT crash if the `emoji` package is absent
 
-### [ ] T7 — `preprocessing/markers.py` [REQ:R5,R6,R7,R8,R14,R18,R19,R20,R21,R22] [GUARD:G1,G2,G6]
+### [x] T7 — `preprocessing/markers.py` [REQ:R5,R6,R7,R8,R14,R18,R19,R20,R21,R22] [GUARD:G1,G2,G6]
 **Requirement (WHEN scanning markers, THE SYSTEM SHALL):** single left-to-right pass with payload regex `[^|]*`;
 track `active_language`, `current_voice_id`, `active_state`, `emoji_mode`, `expand_on`, `normalize_on`,
 `numbers_spell`. Resolutions: `<|voice:NAME|>` → (a) index `VOICES_ROOT/<NAME>/speaker_<LANG>.wav` under
@@ -87,7 +87,7 @@ marker or unknown tag → literal text + WARN once (G13); all loads try/except �
 - MUST NOT nest a marker inside another's payload (G1)
 - MUST NOT use a state from one language's model with another (R18)
 
-### [ ] T8 — `preprocessing/expand.py` [REQ:R11] [GUARD:G4]
+### [x] T8 — `preprocessing/expand.py` [REQ:R11] [GUARD:G4]
 **Requirement (WHEN expanding, THE SYSTEM SHALL):** per-language `CONTRACTIONS[lang]`/`ACRONYMS[lang]`. EN full
 contractions incl. double (`couldn't've`) + informal (`gonna/wanna/gotta/'em/ma'am`). FR acronyms/abbreviations
 ONLY (`M.`→`Monsieur`, `Mme`→`Madame`, `Dr`→`Docteur`, `etc.`→`et cetera`, `av.`→`avenue`); elision reversion
@@ -106,7 +106,7 @@ ONLY (`M.`→`Monsieur`, `Mme`→`Madame`, `Dr`→`Docteur`, `etc.`→`et cetera
 - MUST NOT expand French elisions (`j'ai`, `l'homme`) — G4/D13
 - MUST NOT apply a language's map to another language's text
 
-### [ ] T9 — `preprocessing/segmentation.py` + `preprocessing/chunker.py` [REQ:R2,R3]
+### [x] T9 — `preprocessing/segmentation.py` + `preprocessing/chunker.py` [REQ:R2,R3]
 **Requirement (WHEN splitting, THE SYSTEM SHALL):** (R2) split on `[.!?]+` keeping the delimiter; protect all
 `<|...|>` tokens + decimal numbers; NOT split after known abbreviations (baseline set from the reference `generate_stream.py` `_ABBREVIATIONS`:
 Dr, Mr, Mrs, Ms, Sr, Jr, St, vs, etc, Prof, M, Mme, Mlle, av, n°, vol, p, pp, fig, ex, cf; extendable); append
@@ -125,7 +125,7 @@ quotes to the preceding sentence. (R3) support `sentence`/`paragraph` modes with
 - MUST NOT split inside any `<|...|>` token
 - MUST NOT split across `\n\n` (paragraph boundary)
 
-### [ ] T10 — `preprocessing/pause.py` + `pipeline.py` + `__init__.py` (`build_runs`) [REQ:R4,R2,R3] [GUARD:G5]
+### [x] T10 — `preprocessing/pause.py` + `pipeline.py` + `__init__.py` (`build_runs`) [REQ:R4,R2,R3] [GUARD:G5]
 **Requirement (WHEN building runs, THE SYSTEM SHALL):** `build_runs(text, default_voice, default_style, default_language,
 voices_dir, expand_contractions, model_cache, voicepack_index, emoji_mode="describe", normalize_on=True,
 numbers_spell=False) -> list[Run]`; parse `<|pause|>`/`<|pause:MS|>`
