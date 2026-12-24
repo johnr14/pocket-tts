@@ -17,6 +17,19 @@ If you want to manually run the pre-commit hooks on all files, use:
 uvx pre-commit run --all-files
 ```
 
+## Type checking
+
+The code base is type-checked with [ty](https://docs.astral.sh/ty/), which CI runs
+alongside the tests:
+
+```bash
+uv run ty check
+```
+
+There is no runtime type checking: annotations are only verified statically, so keep
+them precise (generics need their type arguments, e.g. `dict[str, torch.Tensor]` rather
+than `dict`).
+
 ## Running tests
 
 ```bash
@@ -61,6 +74,17 @@ Note that two threads run in parallel in the current implementation:
 
 
 
+## Sharing your own models
+
+Contributions do not have to be code: if you train a Pocket TTS model — a new
+language, a new domain, your own data — we encourage you to share it. The
+[training README](training/README.md) covers the whole path, from preparing a
+dataset to training, and its
+[Distribution section](training/README.md#distribution) explains how to
+publish the result on Hugging Face so that anyone can use it with the official
+`pocket-tts` CLI. If you tell us about it, we are happy to link it from the
+README.
+
 ## About the overall process
 
 ### What gets accepted
@@ -76,7 +100,7 @@ Even if the PR is not accepted because we cannot maintain it, we can still add a
 We don't assign people to issues. Everyone is free to work on any issue they want,
 and free to open a PR to even propose an alternative implementation of a feature.
 
-We want to avoid the [Cookie licking problem](https://www.redhat.com/en/blog/dont-lick-cookie). The situation where a contributor answers an issue saying "I want to work on this issue" or "Can I work on this issue?" is not as polite as it might seem. While the intent is good, because obviously two people making the same pull request at the same time can lead to frustation, claiming an issue can have the following negative effects:
+We want to avoid the [Cookie licking problem](https://www.redhat.com/en/blog/dont-lick-cookie). The situation where a contributor answers an issue saying "I want to work on this issue" or "Can I work on this issue?" is not as polite as it might seem. While the intent is good, because obviously two people making the same pull request at the same time can lead to frustration, claiming an issue can have the following negative effects:
 * It puts pressure on the contributor to actually deliver something in a timely manner, which can lead to lower quality contributions or stress.
 * Sometimes, life happens, open source is not our only focus, and the contributor cannot work on the issue anymore. This can lead to the issue being blocked for a long time, which is bad for the project and creates frustration for contributors.
 * It can discourage other contributors to try different approaches to solve the same issue because they think someone else is already working on it, and they believe they should not "step on toes".
